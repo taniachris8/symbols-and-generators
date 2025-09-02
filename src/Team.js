@@ -19,25 +19,9 @@ export default class Team {
         return [...this.members];
     }
 
-    iterator() {
-        let index = 0;
-        const membersArr = this.toArray();
-        return {
-            next() {
-                if (index >= membersArr.length) {
-                    return {
-                        value: undefined,
-                        done: true,
-                    };
-                }
-
-                const members = membersArr[index];
-                index++;
-                return {
-                    value: members,
-                    done: false,
-                };
-            },
-        };
+    *[Symbol.iterator]() {
+        for (const member of this.members) {
+            yield member;
+        }
     }
 }
